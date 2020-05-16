@@ -1,10 +1,12 @@
-Implementation for rigid polyatomic Metropolis Monte Carlo with Ewald summation for electrostatics.
+Implementation for rigid polyatomic Metropolis Monte Carlo with bare Coulomb, Wolf, and Ewald summation for electrostatics.
 
-While individual functions have been previously tested and passed, I have not thrown them all together into a cohesive simulation. So, there will be some kinks to work out.
+Currently SPC/E water works but is hardcoded in. I would like to:
 
-need to add in wolf summation
-x (Completed) need to test on fixed configurations provides by NIST for SPC/E water https://www.nist.gov/mml/csd/chemical-informatics-research-group/spce-water-reference-calculations-10a-cutoff
-
-(need to add NIST SPC/E tests as unit tests that can be routinely called for testing).
-
-Ewalds works fine, need to implement into moves, and test pressure calculation. Wqq = Vqq/3.
+    1) generalize input using StructArrays.jl as per my MD code
+    2) implement NPT and REMC ensembles
+    4) generalize structure so that a struct is an object with all the information needed to run a simulation.
+    5) implement weighted Monte Carlo
+    6) add algorithms for flexible molecules. This will require both moves, but also after an intra, recalculating the quaternion vector.
+    7) implement alchemical free energy change calculations
+    8) implement molecular dynamics
+    9) implement QM/MM
